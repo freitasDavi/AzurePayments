@@ -16,16 +16,22 @@ namespace Payments.Infrastructure.DataAccess.Mappings
                 .IsRequired()
                 .HasMaxLength(100);
 
-            builder.Property(c => c.Document)
-                .IsRequired()
-                .IsFixedLength()
-                .HasMaxLength(14);
-
             builder.Property(c => c.IsActive)
                 .IsRequired();
 
-            builder.HasIndex(c => c.Document)
+            builder.OwnsOne(c => c.Document, doc =>
+            {
+                doc.Property(d => d.Value)
+                .HasColumnName("Document")
+                .IsRequired()
+                .HasMaxLength(14);
+
+                doc.HasIndex(d => d.Value)
                 .IsUnique();
+            });
+
+            builder.Navigation(c => c.Document)
+                .IsRequired();
 
             builder.HasMany(c => c.Users)
                 .WithOne(u => u.Company)

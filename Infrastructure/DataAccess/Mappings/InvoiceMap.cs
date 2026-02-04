@@ -4,13 +4,13 @@ using Payments.Domain;
 
 namespace Payments.Infrastructure.DataAccess.Mappings
 {
-    public class InvoiceMap : IEntityTypeConfiguration<Invoice>
+    public class InvoiceMap : BaseEntityMap<Invoice>
     {
-        public void Configure(EntityTypeBuilder<Invoice> builder)
+        public override void Configure(EntityTypeBuilder<Invoice> builder)
         {
-            builder.ToTable("Invoices");
+            base.Configure(builder);
 
-            builder.HasKey(i => i.Id);
+            builder.ToTable("Invoices");
 
             builder.Property(i => i.Amount)
                 .HasPrecision(18, 2)
@@ -22,8 +22,6 @@ namespace Payments.Infrastructure.DataAccess.Mappings
 
             builder.Property(i => i.DueDate)
                 .IsRequired();
-
-            builder.HasQueryFilter(i => !i.IsDeleted);
 
             builder.HasIndex(i => new { i.SubscriptionId, i.Status });
 

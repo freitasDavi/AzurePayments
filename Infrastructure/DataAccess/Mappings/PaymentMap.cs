@@ -4,13 +4,13 @@ using Payments.Domain;
 
 namespace Payments.Infrastructure.DataAccess.Mappings
 {
-    public class PaymentMap : IEntityTypeConfiguration<Payment>
+    public class PaymentMap : BaseEntityMap<Payment>
     {
-        public void Configure(EntityTypeBuilder<Payment> builder)
+        public override void Configure(EntityTypeBuilder<Payment> builder)
         {
-            builder.ToTable("Payments");
+            base.Configure(builder);
 
-            builder.HasKey(p => p.Id);
+            builder.ToTable("Payments");
 
             builder.Property(p => p.Amount)
                 .HasPrecision(18, 2)

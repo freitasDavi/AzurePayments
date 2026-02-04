@@ -7,6 +7,10 @@ namespace Payments.Infrastructure.DataAccess
     {
         public DbSet<Subscription> Subscriptions => Set<Subscription>();
         public DbSet<Invoice> Invoices => Set<Invoice>();
+        public DbSet<Company> Companies => Set<Company>();
+        public DbSet<User> Users => Set<User>();
+        public DbSet<Plan> Plans => Set<Plan>();    
+        public DbSet<Payment> Payments => Set<Payment>();
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
         {
         }
