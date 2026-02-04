@@ -12,7 +12,7 @@ namespace Payments.Domain
         public DateTime DueDate { get; private set; }
         public InvoiceStatus Status { get; private set; }
 
-        public Payments? Payment { get; private set; }
+        public Payment Payment { get; private set; }
         
         protected Invoice() { }
 
